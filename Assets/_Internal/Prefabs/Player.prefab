@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 6399517661259010938}
   - component: {fileID: 8211146660208784523}
   - component: {fileID: 3292173145495360903}
+  - component: {fileID: 5753927594528285862}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -73,9 +74,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 440e979112929d54f87dc8dcbbde097c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  mainCamera: {fileID: 0}
+  playerRigidbody: {fileID: 8211146660208784523}
   maxSpeed: 8
   acceleration: 50
   deceleration: 40
+  screenMargin: 0.5
+--- !u!114 &5753927594528285862
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 354109238134827996}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6302c5120a02e8247b8d71963318b1f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1412776395794254641
 GameObject:
   m_ObjectHideFlags: 0
@@ -190,7 +206,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0}
