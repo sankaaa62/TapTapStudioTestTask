@@ -7,6 +7,7 @@ namespace _Internal.Scripts.Gameplay.Obstacles
     {
         private Rigidbody2D _rigidbody;
         private ObstaclePool _pool;
+        private float _despawnY;
 
         private void Awake()
         {
@@ -20,13 +21,21 @@ namespace _Internal.Scripts.Gameplay.Obstacles
             _pool = pool;
         }
 
-        public void Activate(Vector2 position, float speed)
+        public void Activate(Vector2 position, float speed, float despawnY)
         {
             transform.position = position;
+            _despawnY = despawnY;
             _rigidbody.velocity = Vector2.down * speed;
         }
 
-        public void ReturnToPool()
+        private void Update()
+        {
+            if (transform.position.y >= _despawnY) return;
+            
+            ReturnToPool();
+        }
+
+        private void ReturnToPool()
         {
             _rigidbody.velocity = Vector2.zero;
             _pool.Release(this);
