@@ -1,19 +1,21 @@
+using _Internal.Scripts.Configs;
+using _Internal.Scripts.Core;
+using _Internal.Scripts.Services;
 using UnityEngine;
 
 namespace _Internal.Scripts.Gameplay.Player
 {
     public class PlayerMovement : MonoBehaviour
     {
-        [SerializeField] private Camera mainCamera;
         [SerializeField] private Rigidbody2D playerRigidbody;
-        [SerializeField] private float maxSpeed = 8f;
-        [SerializeField] private float acceleration = 50f;
-        [SerializeField] private float deceleration = 40f;
-        [SerializeField] private float screenMargin = 0.5f;
+        [SerializeField] private InputProvider inputProvider;
+        [SerializeField] private GameStateService gameStateService;
+        [SerializeField] private BoundsProvider boundsProvider;
+        [SerializeField] private PlayerConfig config;
 
         private Bounds _movementBounds;
 
-        private void Awake()
+        private void Start()
         {
             playerRigidbody.gravityScale = 0f;
             playerRigidbody.freezeRotation = true;
@@ -22,11 +24,11 @@ namespace _Internal.Scripts.Gameplay.Player
 
         private void CalculateBounds()
         {
-            var bottomLeft = mainCamera.ViewportToWorldPoint(new Vector3(0f, 0f, 0f));
-            var topRight = mainCamera.ViewportToWorldPoint(new Vector3(1f, 1f, 0f));
+            var screenBounds = boundsProvider.ScreenBounds;
+            var margin = config.screenMargin;
 
-            var min = new Vector3(bottomLeft.x + screenMargin, bottomLeft.y + screenMargin, 0f);
-            var max = new Vector3(topRight.x - screenMargin, topRight.y - screenMargin, 0f);
+            var min = new Vector3(screenBounds.min.x + margin, screenBounds.min.y + margin, 0f);
+            var max = new Vector3(screenBounds.max.x - margin, screenBounds.max.y - margin, 0f);
 
             _movementBounds = new Bounds();
             _movementBounds.SetMinMax(min, max);
@@ -34,21 +36,24 @@ namespace _Internal.Scripts.Gameplay.Player
 
         private void FixedUpdate()
         {
-            var horizontal = Input.GetAxisRaw("Horizontal");
-            var vertical = Input.GetAxisRaw("Vertical");
-            var input = new Vector2(horizontal, vertical).normalized;
+            if (gameStateService.CurrentState != GameState.Playing)
+            {
+                playerRigidbody.velocity = Vector2.zero;
+                return;
+            }
 
+            var input = inputProvider.Movement.normalized;
             var currentVelocity = playerRigidbody.velocity;
-            var targetVelocity = input * maxSpeed;
+            var targetVelocity = input * config.maxSpeed;
 
             Vector2 newVelocity;
             if (input.sqrMagnitude > 0.01f)
             {
-                newVelocity = Vector2.MoveTowards(currentVelocity, targetVelocity, acceleration * Time.fixedDeltaTime);
+                newVelocity = Vector2.MoveTowards(currentVelocity, targetVelocity, config.acceleration * Time.fixedDeltaTime);
             }
             else
             {
-                newVelocity = Vector2.MoveTowards(currentVelocity, Vector2.zero, deceleration * Time.fixedDeltaTime);
+                newVelocity = Vector2.MoveTowards(currentVelocity, Vector2.zero, config.deceleration * Time.fixedDeltaTime);
             }
 
             playerRigidbody.velocity = newVelocity;

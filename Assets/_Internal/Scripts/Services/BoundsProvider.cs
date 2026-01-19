@@ -10,16 +10,23 @@ namespace _Internal.Scripts.Services
 
         private void Awake()
         {
+            if (mainCamera == null)
+            {
+                mainCamera = Camera.main;
+            }
+
             CalculateBounds();
         }
 
         private void CalculateBounds()
         {
-            var bottomLeft = mainCamera.ViewportToWorldPoint(new Vector3(0f, 0f, 0f));
-            var topRight = mainCamera.ViewportToWorldPoint(new Vector3(1f, 1f, 0f));
+            var height = mainCamera.orthographicSize * 2f;
+            var width = height * mainCamera.aspect;
 
-            ScreenBounds = new Bounds();
-            ScreenBounds.SetMinMax(bottomLeft, topRight);
+            var center = new Vector3(mainCamera.transform.position.x, mainCamera.transform.position.y, 0f);
+            var size = new Vector3(width, height, 0f);
+
+            ScreenBounds = new Bounds(center, size);
         }
     }
 }

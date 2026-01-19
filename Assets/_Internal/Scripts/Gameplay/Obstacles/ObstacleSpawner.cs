@@ -1,18 +1,16 @@
+using _Internal.Scripts.Configs;
+using _Internal.Scripts.Core;
+using _Internal.Scripts.Services;
 using UnityEngine;
 
 namespace _Internal.Scripts.Gameplay.Obstacles
 {
     public class ObstacleSpawner : MonoBehaviour
     {
-        [SerializeField] private Camera mainCamera;
         [SerializeField] private Obstacle obstaclePrefab;
-        [SerializeField] private float spawnInterval = 1f;
-        [SerializeField] private float minSpeed = 3f;
-        [SerializeField] private float maxSpeed = 6f;
-        [SerializeField] private float spawnOffsetY = 1f;
-        [SerializeField] private float despawnOffsetY = 1f;
-        [SerializeField] private float spawnMarginX = 0.5f;
-        [SerializeField] private int poolSize = 20;
+        [SerializeField] private GameStateService gameStateService;
+        [SerializeField] private BoundsProvider boundsProvider;
+        [SerializeField] private ObstacleConfig config;
 
         private ObstaclePool _pool;
         private float _timer;
@@ -23,27 +21,28 @@ namespace _Internal.Scripts.Gameplay.Obstacles
 
         private void Start()
         {
-            _pool = new ObstaclePool(obstaclePrefab, poolSize);
+            _pool = new ObstaclePool(obstaclePrefab, config.poolSize);
             CalculateBounds();
         }
 
         private void CalculateBounds()
         {
-            var bottomLeft = mainCamera.ViewportToWorldPoint(new Vector3(0f, 0f, 0f));
-            var topRight = mainCamera.ViewportToWorldPoint(new Vector3(1f, 1f, 0f));
+            var bounds = boundsProvider.ScreenBounds;
 
-            _spawnY = topRight.y + spawnOffsetY;
-            _despawnY = bottomLeft.y - despawnOffsetY;
-            _minSpawnX = bottomLeft.x + spawnMarginX;
-            _maxSpawnX = topRight.x - spawnMarginX;
+            _spawnY = bounds.max.y + config.spawnOffsetY;
+            _despawnY = bounds.min.y - config.despawnOffsetY;
+            _minSpawnX = bounds.min.x + config.spawnMarginX;
+            _maxSpawnX = bounds.max.x - config.spawnMarginX;
         }
 
         private void Update()
         {
+            if (gameStateService.CurrentState != GameState.Playing) return;
+
             _timer += Time.deltaTime;
 
-            if (!(_timer >= spawnInterval)) return;
-            
+            if (_timer < config.spawnInterval) return;
+
             SpawnObstacle();
             _timer = 0f;
         }
@@ -54,7 +53,7 @@ namespace _Internal.Scripts.Gameplay.Obstacles
 
             var spawnX = Random.Range(_minSpawnX, _maxSpawnX);
             var position = new Vector2(spawnX, _spawnY);
-            var speed = Random.Range(minSpeed, maxSpeed);
+            var speed = Random.Range(config.minSpeed, config.maxSpeed);
 
             obstacle.Activate(position, speed, _despawnY);
         }

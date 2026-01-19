@@ -315,11 +315,33 @@ Transform:
   - {fileID: 2057142215}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1920149516 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1098793531434033516, guid: 548ba28bedc7381469523dd0b26af28b, type: 3}
+  m_PrefabInstance: {fileID: 2338743505408153523}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cc32b5c576d759479dbf0b4dde44d81, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &1920149517 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5051244102517845888, guid: 548ba28bedc7381469523dd0b26af28b, type: 3}
   m_PrefabInstance: {fileID: 2338743505408153523}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2057142214 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5504927606453745987, guid: 04f9dfbc0c71f514e91d68da7c836be3, type: 3}
+  m_PrefabInstance: {fileID: 2337904662567595142}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a58242ef90949a140b883451d9c779c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &2057142215 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8064835215189113729, guid: 04f9dfbc0c71f514e91d68da7c836be3, type: 3}
@@ -404,9 +426,25 @@ PrefabInstance:
       value: Player
       objectReference: {fileID: 0}
     - target: {fileID: 3292173145495360903, guid: 929e484328c959a419efa2bf3719cea8, type: 3}
+      propertyPath: config
+      value: 
+      objectReference: {fileID: 11400000, guid: dfe95740dcad63a4e91fee95fa6a356e, type: 2}
+    - target: {fileID: 3292173145495360903, guid: 929e484328c959a419efa2bf3719cea8, type: 3}
       propertyPath: mainCamera
       value: 
       objectReference: {fileID: 519420031}
+    - target: {fileID: 3292173145495360903, guid: 929e484328c959a419efa2bf3719cea8, type: 3}
+      propertyPath: inputProvider
+      value: 
+      objectReference: {fileID: 1920149516}
+    - target: {fileID: 3292173145495360903, guid: 929e484328c959a419efa2bf3719cea8, type: 3}
+      propertyPath: boundsProvider
+      value: 
+      objectReference: {fileID: 2057142214}
+    - target: {fileID: 3292173145495360903, guid: 929e484328c959a419efa2bf3719cea8, type: 3}
+      propertyPath: gameStateService
+      value: 
+      objectReference: {fileID: 587636163}
     - target: {fileID: 5753927594528285862, guid: 929e484328c959a419efa2bf3719cea8, type: 3}
       propertyPath: gameStateService
       value: 
@@ -715,9 +753,21 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 537644537227528752, guid: 1d89dcee75a77634bb78e04855f162da, type: 3}
+      propertyPath: config
+      value: 
+      objectReference: {fileID: 11400000, guid: 056c603168755c14ba0f727fc9467363, type: 2}
+    - target: {fileID: 537644537227528752, guid: 1d89dcee75a77634bb78e04855f162da, type: 3}
       propertyPath: mainCamera
       value: 
       objectReference: {fileID: 519420031}
+    - target: {fileID: 537644537227528752, guid: 1d89dcee75a77634bb78e04855f162da, type: 3}
+      propertyPath: boundsProvider
+      value: 
+      objectReference: {fileID: 2057142214}
+    - target: {fileID: 537644537227528752, guid: 1d89dcee75a77634bb78e04855f162da, type: 3}
+      propertyPath: gameStateService
+      value: 
+      objectReference: {fileID: 587636163}
     - target: {fileID: 4260156864575861297, guid: 1d89dcee75a77634bb78e04855f162da, type: 3}
       propertyPath: m_Name
       value: ObstacleSpawner
