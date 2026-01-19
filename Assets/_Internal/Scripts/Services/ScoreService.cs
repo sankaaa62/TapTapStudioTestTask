@@ -16,6 +16,23 @@ namespace _Internal.Scripts.Services
 
         private float _accumulatedTime;
 
+        private void OnEnable()
+        {
+            gameStateService.OnStateChanged += HandleStateChanged;
+        }
+
+        private void OnDisable()
+        {
+            gameStateService.OnStateChanged -= HandleStateChanged;
+        }
+
+        private void HandleStateChanged(GameState state)
+        {
+            if (state != GameState.WaitingToStart) return;
+            
+            ResetScore();
+        }
+
         private void Update()
         {
             if (gameStateService.CurrentState != GameState.Playing) return;
@@ -29,7 +46,7 @@ namespace _Internal.Scripts.Services
             OnScoreChanged?.Invoke(Score);
         }
 
-        public void ResetScore()
+        private void ResetScore()
         {
             Score = 0;
             _accumulatedTime = 0f;

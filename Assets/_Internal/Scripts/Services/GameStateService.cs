@@ -10,11 +10,6 @@ namespace _Internal.Scripts.Services
 
         public GameState CurrentState { get; private set; } = GameState.WaitingToStart;
 
-        private void Start()
-        {
-            StartGame();
-        }
-
         public void StartGame()
         {
             if (CurrentState != GameState.WaitingToStart) return;
